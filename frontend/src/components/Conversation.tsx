@@ -20,31 +20,37 @@ function EmptyState({ suggestions, onAsk, orb, hint }: {
     return acc;
   }, {})).flatMap((list) => list.slice(0, 2));
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center px-6 pb-10 pt-[8vh] text-center">
-      <div className="relative">
-        <div className="absolute inset-[-28px] rounded-full bg-gradient-to-br from-indigo-400/25 via-violet-400/20 to-fuchsia-400/20 blur-2xl" aria-hidden />
-        <div className="relative">{orb}</div>
+    <div className="mx-auto flex max-w-4xl flex-col px-6 pb-12 pt-8 sm:px-10 sm:pt-14">
+      <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-end sm:gap-12">
+        <div className="relative shrink-0">
+          <div className="absolute inset-[-22px] rounded-full bg-[#c4622d]/20 blur-2xl" aria-hidden />
+          <div className="relative">{orb}</div>
+        </div>
+        <div className="text-center sm:text-left">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#c4622d]">Voice Data Analyst</p>
+          <p className="mt-3 text-sm font-medium text-[#8c5a3c]" aria-live="polite">{hint}</p>
+          <h2 className="font-display mt-1 text-4xl font-medium leading-[1.05] tracking-tight text-[#1f1a17] sm:text-5xl">What would you like to know?</h2>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#6f675f]">
+            Ask in plain English, by voice or by typing. You get a spoken answer, a chart and a table,
+            and the exact SQL that was run.
+          </p>
+        </div>
       </div>
-      <p className="mt-4 text-sm font-medium text-indigo-600" aria-live="polite">{hint}</p>
-      <h2 className="mt-6 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">What would you like to know?</h2>
-      <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-500">
-        Ask in plain English, by voice or by typing. You get a spoken answer, a chart and a table,
-        and the exact SQL that was run.
-      </p>
 
       {picked.length > 0 && (
-        <div className="mt-10 w-full text-left">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Try one of these</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {picked.map((s) => (
+        <div className="mt-12 w-full">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a7e72]">Try one of these</p>
+          <div className="grid gap-px border border-[#e4d9cc] bg-[#e4d9cc] sm:grid-cols-2">
+            {picked.map((s, i) => (
               <button key={s.source_id + s.question} onClick={() => onAsk(s.question, s.source_id)}
-                className="group flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-[0_8px_24px_rgba(79,70,229,0.08)]">
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" /> {s.source_name}
-                </span>
-                <span className="flex items-start justify-between gap-3 text-[15px] leading-snug text-slate-800">
-                  {s.question}
-                  <span className="mt-0.5 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-indigo-500" aria-hidden>→</span>
+                className="group flex items-start gap-4 bg-[#fffdf8] p-4 text-left transition hover:bg-[#fff6ec]">
+                <span className="font-display w-7 shrink-0 text-lg text-[#c4622d]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#8a7e72]">{s.source_name}</span>
+                  <span className="mt-1 flex items-start justify-between gap-3 text-[15px] leading-snug text-[#1f1a17]">
+                    {s.question}
+                    <span className="mt-0.5 text-[#c9b8a6] transition group-hover:translate-x-0.5 group-hover:text-[#c4622d]" aria-hidden>→</span>
+                  </span>
                 </span>
               </button>
             ))}
@@ -52,7 +58,7 @@ function EmptyState({ suggestions, onAsk, orb, hint }: {
         </div>
       )}
 
-      <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#e4d9cc] pt-5 text-xs text-[#8a7e72]">
         <span>🔒 Your voice never leaves this computer</span>
         <span>🛡️ Read-only, checked by a safety guard</span>
         <span>↻ Say “now break it down by month” to follow up</span>
@@ -243,17 +249,17 @@ export default function Conversation({ sourcesVersion, onOpenData }: { sourcesVe
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
-      <header className="flex shrink-0 items-center gap-3 border-b border-slate-200/70 bg-white/70 px-4 py-3 backdrop-blur sm:px-6">
-        <button onClick={onOpenData} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-700 lg:hidden">
+      <header className="flex shrink-0 items-center gap-3 border-b border-[#e4d9cc] bg-[#f7f2ea]/90 px-4 py-3 backdrop-blur sm:px-6">
+        <button onClick={onOpenData} className="rounded-md border border-[#d9cec0] bg-[#fffdf8] px-2.5 py-1.5 text-sm text-[#3d342c] lg:hidden">
           Data
         </button>
-        <h1 className="min-w-0 flex-1 truncate text-sm font-medium text-slate-700" title={title}>{title}</h1>
+        <h1 className="font-display min-w-0 flex-1 truncate text-base font-medium text-[#1f1a17]" title={title}>{title}</h1>
         {active.length > 1 && (
-          <label className="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
+          <label className="hidden items-center gap-2 text-xs text-[#8a7e72] sm:flex">
             Ask
             <select value={scope} onChange={(e) => { setScope(e.target.value); setHistory([]); setPending(null); }}
               title="All data: the app picks the database for each question, and asks you when it's unclear"
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-800 focus:border-indigo-400 focus:outline-none">
+              className="rounded-md border border-[#d9cec0] bg-[#fffdf8] px-2 py-1.5 text-xs font-medium text-[#1f1a17] focus:border-[#c4622d] focus:outline-none">
               <option value="auto">All data ({active.length})</option>
               {active.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
@@ -262,7 +268,7 @@ export default function Conversation({ sourcesVersion, onOpenData }: { sourcesVe
         {turns.length > 0 && (
           <button onClick={newConversation}
             title={history.length ? `Follow-ups currently use the last ${history.length} question(s) as context` : undefined}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700">
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#1c1714] px-3 py-1.5 text-xs font-medium text-[#fff8f2] transition hover:bg-[#3a312b]">
             <span aria-hidden>+</span> New conversation
           </button>
         )}
@@ -297,31 +303,31 @@ export default function Conversation({ sourcesVersion, onOpenData }: { sourcesVe
       <div className="shrink-0 px-4 pb-4 pt-2 sm:px-6">
         <div className="mx-auto max-w-3xl">
           {(notice || recorder.error) && (
-            <p className="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">{recorder.error ?? notice}</p>
+            <p className="mb-2 border border-[#e7c9a0] bg-[#fff6ea] px-3 py-2 text-sm text-[#7a4b16]" role="status">{recorder.error ?? notice}</p>
           )}
           {speaker.blocked && (
-            <p className="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
+            <p className="mb-2 border border-[#e7c9a0] bg-[#fff6ea] px-3 py-2 text-sm text-[#7a4b16]" role="status">
               The browser blocked sound for this page. Click <b>Play answer</b> on the answer, or allow sound for
               localhost in the browser's site settings.
             </p>
           )}
-          <div className={`flex items-center gap-2 rounded-[28px] border bg-white p-2 shadow-[0_10px_40px_rgba(15,23,42,0.08)] transition ${
-            phase === "listening" ? "border-rose-300 ring-4 ring-rose-100" : "border-slate-200 focus-within:border-indigo-300 focus-within:ring-4 focus-within:ring-indigo-100"}`}>
+          <div className={`flex items-center gap-2 border bg-[#fffdf8] p-1.5 shadow-[0_16px_40px_rgba(60,40,20,0.08)] transition ${
+            phase === "listening" ? "border-[#9b2c2c] ring-4 ring-[#9b2c2c]/10" : "border-[#d9cec0] focus-within:border-[#c4622d] focus-within:ring-4 focus-within:ring-[#c4622d]/12"}`}>
             {turns.length > 0 && <VoiceOrb phase={phase} level={recorder.level} onClick={orbClick} size={44} />}
             <form className="flex min-w-0 flex-1 items-center gap-2 pl-2" onSubmit={(e) => { e.preventDefault(); sendTyped(text); }}>
               <input value={text} onChange={(e) => setText(e.target.value)} disabled={phase === "listening"}
                 placeholder={pending ? "Type your answer, or just say it…" : "Ask about your data…"}
                 aria-label="Question"
-                className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-[#1f1a17] placeholder:text-[#b3a698] focus:outline-none" />
               <button disabled={busy || !text.trim()} aria-label="Ask"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white transition hover:bg-indigo-500 disabled:bg-slate-100 disabled:text-slate-300">
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#c4622d] text-[#fff8f2] transition hover:bg-[#a84f22] disabled:bg-[#efe6da] disabled:text-[#c9b8a6]">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="M12 19V5M6 11l6-6 6 6" />
                 </svg>
               </button>
             </form>
           </div>
-          <p className="mt-2 text-center text-xs text-slate-400" aria-live="polite">
+          <p className="mt-2 text-center text-xs text-[#8a7e72]" aria-live="polite">
             {turns.length > 0 ? phaseLabel(phase, recorder.speaking) : "Speech is recognised and spoken on this computer"}
           </p>
         </div>

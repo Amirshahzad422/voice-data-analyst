@@ -39,25 +39,25 @@ export default function DataTable({ columns, rows }: { columns: string[]; rows: 
 
   return (
     <div>
-      <div className="overflow-x-auto rounded-xl border border-slate-200">
+      <div className="overflow-x-auto border border-[#e4d9cc]">
         <table className="min-w-full text-left text-xs">
-          <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+          <thead className="bg-[#f7f2ea] text-[11px] uppercase tracking-[0.12em] text-[#8a7e72]">
             <tr>
               {columns.map((c, i) => (
                 <th key={i} className={`whitespace-nowrap px-3 py-2 font-medium ${numeric[i] ? "text-right" : ""}`}>
-                  <button onClick={() => toggle(i)} className="inline-flex items-center gap-1 hover:text-slate-900" title={c}>
+                  <button onClick={() => toggle(i)} className="inline-flex items-center gap-1 hover:text-[#1f1a17]" title={c}>
                     {humanize(c)}
-                    <span className="w-2 text-slate-400">{sort?.col === i ? (sort.dir === 1 ? "▲" : "▼") : ""}</span>
+                    <span className="w-2 text-[#c4622d]">{sort?.col === i ? (sort.dir === 1 ? "▲" : "▼") : ""}</span>
                   </button>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#f0e6d8]">
             {visible.map((r, ri) => (
-              <tr key={ri} className="hover:bg-slate-50">
+              <tr key={ri} className="hover:bg-[#fff6ec]">
                 {r.map((v, i) => (
-                  <td key={i} className={`max-w-xs truncate px-3 py-1.5 ${numeric[i] ? "text-right font-mono tabular-nums" : ""} ${v === null ? "text-slate-400" : "text-slate-800"}`}
+                  <td key={i} className={`max-w-xs truncate px-3 py-1.5 ${numeric[i] ? "text-right font-mono tabular-nums" : ""} ${v === null ? "text-[#c9b8a6]" : "text-[#1f1a17]"}`}
                     title={formatValue(v)}>
                     {formatValue(v)}
                   </td>
@@ -68,14 +68,14 @@ export default function DataTable({ columns, rows }: { columns: string[]; rows: 
         </table>
       </div>
       {pages > 1 && (
-        <div className="mt-2 flex items-center justify-end gap-2 text-xs text-slate-600">
-          <button disabled={current === 0} onClick={() => setPage(current - 1)} className="rounded border border-slate-300 px-2 py-0.5 disabled:opacity-40">
+        <div className="mt-2 flex items-center justify-end gap-2 text-xs text-[#6f675f]">
+          <button disabled={current === 0} onClick={() => setPage(current - 1)} className="border border-[#d9cec0] px-2 py-0.5 disabled:opacity-40">
             ‹ Prev
           </button>
           <span>
             Page {current + 1} of {pages}
           </span>
-          <button disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className="rounded border border-slate-300 px-2 py-0.5 disabled:opacity-40">
+          <button disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className="border border-[#d9cec0] px-2 py-0.5 disabled:opacity-40">
             Next ›
           </button>
         </div>

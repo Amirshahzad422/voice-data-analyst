@@ -37,12 +37,12 @@ export default function VoiceOrb({ phase, level, onClick, size = 56 }: {
   const ring = listening ? 4 + level * 26 : 0;
 
   const bg = listening
-    ? "bg-gradient-to-br from-rose-500 to-rose-700"
+    ? "bg-[#9b2c2c]"
     : busy
-      ? "bg-gradient-to-br from-indigo-500 to-violet-700"
+      ? "bg-[#8c4a22]"
       : speaking
-        ? "bg-gradient-to-br from-sky-500 to-teal-600"
-        : "bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 hover:brightness-110";
+        ? "bg-[#1f6f5b]"
+        : "bg-[#c4622d] hover:bg-[#a84f22]";
 
   return (
     <button
@@ -50,7 +50,7 @@ export default function VoiceOrb({ phase, level, onClick, size = 56 }: {
       onClick={onClick}
       disabled={busy}
       aria-label={listening ? "Stop listening" : speaking ? "Interrupt and ask again" : "Ask by voice"}
-      className={`relative flex shrink-0 items-center justify-center rounded-full text-white shadow-lg transition-[box-shadow,background] duration-150 disabled:cursor-wait ${bg} ${phase === "idle" ? "orb-breathe" : ""}`}
+      className={`relative flex shrink-0 items-center justify-center rounded-full text-[#fff8f2] shadow-[0_10px_28px_rgba(140,74,34,0.28)] ring-4 ring-[#c4622d]/15 transition-[box-shadow,background] duration-150 disabled:cursor-wait ${bg} ${phase === "idle" ? "orb-breathe" : ""}`}
       style={{
         width: size,
         height: size,
@@ -58,7 +58,7 @@ export default function VoiceOrb({ phase, level, onClick, size = 56 }: {
       }}
     >
       {busy && (
-        <span className="orb-spin absolute inset-[-4px] rounded-full border-[3px] border-transparent border-t-violet-300 border-r-violet-300/60" />
+        <span className="orb-spin absolute inset-[-5px] rounded-full border-[3px] border-transparent border-t-[#f0d2b4] border-r-[#f0d2b4]/50" />
       )}
       {speaking ? (
         <span className="flex items-center gap-[3px]" style={{ height: size * 0.36 }} aria-hidden>

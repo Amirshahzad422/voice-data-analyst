@@ -1,5 +1,34 @@
 @import "tailwindcss";
 
+/* Warm paper studio. Fraunces for titles, Outfit for the interface. */
+:root {
+  --paper: #f3eee6;
+  --ink: #1f1a17;
+  --copper: #c4622d;
+  --rail: #1c1714;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-ui: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(90, 58, 28, 0.045) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+}
+
 /* Voice orb motion. Kept subtle; switched off for people who ask for less motion. */
 @keyframes orb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 @keyframes orb-spin { to { transform: rotate(360deg); } }

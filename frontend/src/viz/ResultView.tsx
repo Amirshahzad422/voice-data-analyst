@@ -58,24 +58,24 @@ export default function ResultView({ result, sql, onRun, running }: {
   const switchable = ok ? [ok.chart.type, ...ok.chart.alternatives].filter((t): t is Plottable => PLOTTABLE.includes(t)) : [];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/60 px-3 py-2">
-        <div className="inline-flex gap-0.5 rounded-xl bg-slate-200/60 p-0.5" role="tablist">
+    <div className="overflow-hidden border border-[#e4d9cc] bg-[#fffdf8]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eadfce] bg-[#f7f2ea] px-3 py-2">
+        <div className="inline-flex gap-0.5 bg-[#e4d9cc]/70 p-0.5" role="tablist">
           {tabs.filter((t) => t.show).map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-              className={`rounded-lg px-3 py-1 text-sm font-medium transition ${tab === t.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>
+              className={`px-3 py-1 text-sm font-medium transition ${tab === t.id ? "bg-[#fffdf8] text-[#1f1a17] shadow-sm" : "text-[#8a7e72] hover:text-[#1f1a17]"}`}>
               {t.label}
             </button>
           ))}
         </div>
         {ok && (
-          <div className="flex items-center gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-3 text-xs text-[#8a7e72]">
             <span>
               {ok.row_count.toLocaleString()} row{ok.row_count === 1 ? "" : "s"} · {ok.ms} ms
             </span>
             {ok.row_count > 0 && (
               <button onClick={() => download("result.csv", toCsv(ok.columns, ok.rows))}
-                className="rounded-lg border border-slate-200 bg-white px-2 py-1 font-medium text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700">
+                className="border border-[#d9cec0] bg-[#fffdf8] px-2 py-1 font-medium text-[#3d342c] transition hover:border-[#c4622d] hover:text-[#8c3a1a]">
                 ↓ CSV
               </button>
             )}
@@ -85,7 +85,7 @@ export default function ResultView({ result, sql, onRun, running }: {
 
       <div className="p-5">
         {ok?.truncated && tab !== "sql" && (
-          <p className="mb-3 rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-800">
+          <p className="mb-3 bg-[#fff6ea] px-2 py-1 text-xs text-[#7a4b16]">
             Only the first {ok.row_count.toLocaleString()} rows are shown. Add filters or grouping to see everything.
           </p>
         )}
@@ -94,14 +94,14 @@ export default function ResultView({ result, sql, onRun, running }: {
           <div>
             <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
               <div>
-                {title(ok.chart) && <p className="text-[15px] font-semibold text-slate-900">{title(ok.chart)}</p>}
-                <p className="text-xs text-slate-400">{ok.chart.reason}</p>
+                {title(ok.chart) && <p className="font-display text-[17px] font-medium text-[#1f1a17]">{title(ok.chart)}</p>}
+                <p className="text-xs text-[#8a7e72]">{ok.chart.reason}</p>
               </div>
               {switchable.length > 1 && (
-                <div className="inline-flex gap-0.5 rounded-lg bg-slate-100 p-0.5" aria-label="Chart type">
+                <div className="inline-flex gap-0.5 bg-[#f3eee6] p-0.5" aria-label="Chart type">
                   {switchable.map((t) => (
                     <button key={t} onClick={() => setChartType(t)}
-                      className={`rounded-md px-2 py-0.5 text-xs font-medium transition ${chartType === t ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>
+                      className={`px-2 py-0.5 text-xs font-medium transition ${chartType === t ? "bg-[#fffdf8] text-[#1f1a17] shadow-sm" : "text-[#8a7e72] hover:text-[#1f1a17]"}`}>
                       {TYPE_LABEL[t]}
                     </button>
                   ))}
@@ -109,12 +109,12 @@ export default function ResultView({ result, sql, onRun, running }: {
               )}
             </div>
             <ChartView spec={ok.chart} type={chartType} columns={ok.columns} rows={ok.rows} />
-            {ok.chart.note && <p className="mt-2 text-xs text-slate-500">{ok.chart.note}</p>}
+            {ok.chart.note && <p className="mt-2 text-xs text-[#8a7e72]">{ok.chart.note}</p>}
           </div>
         )}
 
         {tab === "table" && ok && (ok.row_count === 0 ? (
-          <p className="text-sm text-slate-500">The query ran but returned no rows.</p>
+          <p className="text-sm text-[#6f675f]">The query ran but returned no rows.</p>
         ) : (
           <DataTable columns={ok.columns} rows={ok.rows} />
         ))}
@@ -126,20 +126,20 @@ export default function ResultView({ result, sql, onRun, running }: {
               onKeyDown={(e) => {
                 if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && draft.trim()) onRun(draft);
               }}
-              className="w-full rounded-xl bg-[#0c0f1d] p-4 font-mono text-xs leading-relaxed text-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              className="w-full bg-[#1c1714] p-4 font-mono text-xs leading-relaxed text-[#f3e6d4] focus:outline-none focus:ring-2 focus:ring-[#c4622d]" />
             <div className="flex flex-wrap items-center gap-2">
               <button disabled={running || !draft.trim()} onClick={() => onRun(draft)}
-                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-500 disabled:opacity-40">
+                className="bg-[#c4622d] px-3 py-1.5 text-xs font-medium text-[#fff8f2] transition hover:bg-[#a84f22] disabled:opacity-40">
                 {running ? "Running…" : "Run SQL"}
               </button>
               <button onClick={() => navigator.clipboard?.writeText(draft).then(() => {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1200);
                 })}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                className="border border-[#d9cec0] px-3 py-1.5 text-xs font-medium text-[#3d342c] hover:bg-[#f7f2ea]">
                 {copied ? "Copied" : "Copy"}
               </button>
-              <span className="text-xs text-slate-400">⌘/Ctrl + Enter to run · read-only, checked by the safety guard</span>
+              <span className="text-xs text-[#8a7e72]">⌘/Ctrl + Enter to run · read-only, checked by the safety guard</span>
             </div>
             {result && !result.ok && (
               <p className="rounded-md bg-rose-50 p-2 text-xs text-rose-700">

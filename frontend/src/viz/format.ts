@@ -2,7 +2,7 @@ import type { Cell } from "../api/client";
 
 /** Categorical series colors, fixed order (validated palette, light mode). Never cycled:
  *  results with more series than this are capped by the backend (max 8). */
-export const SERIES_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+export const SERIES_COLORS = ["#c4622d", "#1f6f5b", "#c9a227", "#3d4f7c", "#a33b4a", "#6b4c9a", "#2f6f8f", "#8a5a2b"];
 
 /** order_purchase_timestamp -> Order purchase timestamp, CategoryName -> Category name */
 // Turns column names into readable words.
